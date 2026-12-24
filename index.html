@@ -105,13 +105,13 @@
 
     async function trainModel() {
       await model.fit(xs, ys, { epochs: 30, verbose: 0 });
-      console.log("✅ Training complete");
+      console.log("Training complete");
     }
 
     async function predictGenre() {
       const text = document.getElementById("inputText").value;
       if (!text.trim()) {
-        document.getElementById("output").innerText = "⚠️ Please enter a movie plot.";
+        document.getElementById("output").innerText = "Please enter a movie plot.";
         return;
       }
       const inputVec = tf.tensor2d([encodeText(text)]);
@@ -135,7 +135,7 @@
     toggleBtn.addEventListener("click", () => {
       visible = !visible;
       testCases.classList.toggle("hidden", !visible);
-      toggleBtn.innerText = visible ? "📂 Hide Example Test Cases" : "📂 Show Example Test Cases";
+      toggleBtn.innerText = visible ? "Hide Example Test Cases" : "Show Example Test Cases";
     });
 
     // Set example text on click
